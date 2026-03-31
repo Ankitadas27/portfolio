@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ankita Das — Java & Web Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --cream:#f9e1bd;--white:#e3cfb5;--ink:#0F0F0D;--ink2:#1C1C19;
+  --amber:#e9941e;--amber-l:#d78f12;--muted:#7B7566;--border:#9a968e;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:'Outfit',sans-serif;font-weight:300;overflow-x:hidden}
+
+/* CURSOR */
+.cursor{position:fixed;width:10px;height:10px;background:var(--amber);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .12s}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1px solid var(--amber);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .2s ease;opacity:.5}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 5rem;background:rgba(247,243,237,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:4px;color:var(--ink)}
+.nav-logo span{color:var(--amber)}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-size:1rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--ink)}
+.nav-btn{display:inline-flex;align-items:center;gap:.4rem;background:var(--ink);color:var(--cream);padding:.6rem 1.4rem;border-radius:50px;font-size:.7rem;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:background .2s}
+.nav-btn:hover{background:var(--amber)}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:55% 45%;padding-top:78px;background:var(--cream)}
+.hero-left{padding:5rem 4rem 4rem 5rem;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{display:inline-flex;align-items:center;gap:.8rem;font-size:1rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:1.8rem}
+.eyebrow::before{content:'';width:28px;height:1px;background:var(--amber);display:inline-block}
+.hero-h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(4.5rem,8vw,9rem);line-height:.88;letter-spacing:2px}
+.hero-h1 .italic{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;color:var(--amber);display:block}
+.hero-sub{margin-top:1.8rem;font-size:1rem;line-height:1.8;color:var(--muted);max-width:420px}
+.hero-actions{margin-top:2.5rem;display:flex;gap:1rem;flex-wrap:wrap}
+.btn-p{display:inline-flex;align-items:center;gap:.5rem;background:var(--ink);color:var(--cream);padding:.85rem 2rem;border-radius:50px;font-size:1rem;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:all .25s}
+.btn-p:hover{background:var(--amber);transform:translateY(-2px)}
+.btn-g{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--border);color:var(--ink);padding:.85rem 2rem;border-radius:50px;font-size:.75rem;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:all .25s;background:transparent}
+.btn-g:hover{border-color:var(--ink);transform:translateY(-2px)}
+.hero-soc{margin-top:3rem;display:flex;gap:.8rem}
+.soc{width:42px;height:42px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:600;letter-spacing:1px;text-decoration:none;color:var(--ink);transition:all .2s}
+.soc:hover{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+
+/* hero right */
+.hero-right{position:relative;overflow:hidden;background:var(--ink2)}
+.hero-photo{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;opacity:.88}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(15,15,13,.65) 0%,transparent 55%)}
+.hero-chip{position:absolute;bottom:2.5rem;left:2rem;background:var(--amber);color:var(--ink);padding:.5rem 1.2rem;border-radius:50px;font-size:.66rem;letter-spacing:2px;text-transform:uppercase;font-weight:600}
+.hero-stat-box{position:absolute;top:2rem;right:2rem;background:rgba(243, 237, 227, 0.95);border-radius:14px;padding:1rem 1.4rem;text-align:center;backdrop-filter:blur(8px)}
+.hsn{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;line-height:1;color:var(--amber)}
+.hsl{font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+
+/* TICKER */
+.band{background:var(--ink);padding:1.1rem 0;overflow:hidden;white-space:nowrap}
+.band-track{display:inline-flex;animation:ticker 24s linear infinite}
+.band-item{padding:0 2rem;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:3px;color:rgba(255,255,255,.2);display:inline-flex;align-items:center;gap:2rem}
+.band-item b{color:var(--amber-l)}
+.band-item::after{content:'✦';font-size:.55rem;color:var(--amber);margin-left:2rem}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* SECTION COMMONS */
+.sec{padding:8rem 5rem}
+.s-tag{display:inline-flex;align-items:center;gap:.8rem;font-size:.67rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:.9rem}
+.s-tag::before{content:'';width:26px;height:1px;background:var(--amber);display:inline-block}
+.s-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.8rem,5vw,5rem);line-height:.92;letter-spacing:1px}
+
+/* ABOUT - dark */
+.about-sec{background:var(--ink);color:var(--cream)}
+.about-sec .s-tag{color:var(--amber-l)}
+.about-sec .s-tag::before{background:var(--amber)}
+.about-sec .s-title{color:var(--cream)}
+.about-grid{margin-top:4rem;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-body{font-size:1.2rem;line-height:1.9;color:rgba(243, 232, 232, 0.6)}
+.about-body p+p{margin-top:1.2rem}
+.ahl{color:var(--amber-l);font-family:'Playfair Display',serif;font-style:italic}
+.about-nums{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.05)}
+.an{background:var(--ink2);padding:2rem;text-align:center}
+.an-n{font-family:'Bebas Neue',sans-serif;font-size:3.5rem;color:var(--amber-l);line-height:1}
+.an-l{font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-top:.4rem}
+
+/* SKILLS - light */
+.skills-sec{background:var(--cream)}
+.sk-grid{margin-top:4rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.sk-card{background:var(--cream);border:1px solid var(--border);padding:2rem 1.8rem;border-radius:2px;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.sk-card::after{content:'';position:absolute;left:0;bottom:0;width:0;height:3px;background:var(--amber);transition:width .35s}
+.sk-card:hover::after{width:100%}
+.sk-card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(0,0,0,.07)}
+.sk-icon{font-size:1.4rem;margin-bottom:.7rem}
+.sk-cat{font-size:1rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--amber);margin-bottom:.4rem}
+.sk-name{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;margin-bottom:.9rem}
+.sk-pills{display:flex;flex-wrap:wrap;gap:.35rem}
+.sk-pill{font-size:1rem;letter-spacing:.4px;background:var(--ink);color:var(--cream);padding:.2rem .65rem;border-radius:30px}
+.sk-card.learning{border-style:dashed;border-color:var(--amber)}
+
+/* PROJECTS - dark */
+.proj-sec{background:var(--ink2);color:var(--cream)}
+.proj-sec .s-tag{color:var(--amber-l)}
+.proj-sec .s-tag::before{background:var(--amber)}
+.proj-sec .s-title{color:var(--cream)}
+.proj-grid{margin-top:4rem;display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+.pj{background:rgba(255, 255, 255, 0.03);border:1px solid rgba(255,255,255,.06);padding:2.5rem;border-radius:4px;display:flex;flex-direction:column;transition:border-color .3s,transform .3s}
+.pj:hover{border-color:var(--amber);transform:translateY(-4px)}
+.pj.wide{grid-column:span 2}
+.pj-n{font-family:'Bebas Neue',sans-serif;font-size:4.5rem;color:rgba(255,255,255,.04);line-height:1;margin-bottom:.4rem}
+.pj-title{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;color:var(--cream);margin-bottom:.7rem}
+.pj-desc{font-size:1rem;line-height:1.8;color:rgba(255, 255, 255, 0.63);flex:1}
+.pj-foot{margin-top:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.pj-tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.pj-tag{font-size:.80rem;letter-spacing:.5px;border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.4);padding:.2rem .6rem;border-radius:30px}
+.pj-link{width:32px;height:32px;border-radius:50%;background:rgba(255, 255, 255, 0.281);border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.4);text-decoration:none;font-size:.85rem;transition:all .2s;flex-shrink:0}
+.pj-link:hover{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+
+/* CERTS - light */
+.certs-sec{background:var(--cream)}
+.certs-list{margin-top:4rem}
+.cert-row{display:flex;align-items:center;justify-content:space-between;padding:1.8rem 0;border-bottom:1px solid var(--border);transition:padding-left .25s}
+.cert-row:first-child{border-top:1px solid var(--border)}
+.cert-row:hover{padding-left:1rem}
+.cert-l{display:flex;align-items:center;gap:1.4rem}
+.cert-dot{width:9px;height:9px;border-radius:50%;background:var(--amber);flex-shrink:0}
+.cert-name{font-family:'Playfair Display',serif;font-size:1.12rem;font-weight:700}
+.cert-by{font-size:.90rem;color:var(--muted);margin-top:.2rem}
+.cert-badge{font-size:.90rem;letter-spacing:1.5px;text-transform:uppercase;border:1px solid var(--amber);color:var(--amber);padding:.28rem .85rem;border-radius:30px;white-space:nowrap}
+.cert-badge.gold{background:var(--amber);color:var(--ink);border-color:var(--amber)}
+
+/* EDUCATION - dark */
+.edu-sec{background:var(--ink);color:var(--cream)}
+.edu-sec .s-tag{color:var(--amber-l)}
+.edu-sec .s-tag::before{background:var(--amber)}
+.edu-sec .s-title{color:var(--cream)}
+.edu-list{margin-top:4rem}
+.edu-item{display:grid;grid-template-columns:160px 1fr;border-top:1px solid rgba(255, 255, 255, 0.382);padding:2.5rem 0;transition:padding-left .25s}
+.edu-item:last-child{border-bottom:1px solid rgba(255,255,255,.07)}
+.edu-item:hover{padding-left:.5rem}
+.edu-yr{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:rgba(255, 255, 255, 0.27);line-height:1}
+.edu-period{font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255, 255, 255, 0.358);margin-top:.3rem}
+.edu-deg{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;color:var(--cream)}
+.edu-school{font-size:.85rem;color:rgba(255,255,255,.42);margin-top:.4rem}
+.edu-chips{margin-top:.9rem;display:flex;gap:.7rem;flex-wrap:wrap}
+.edu-chip{font-size:.63rem;letter-spacing:1.5px;text-transform:uppercase;background:rgba(255,255,255,.05);color:rgba(255,255,255,.35);padding:.28rem .85rem;border-radius:30px}
+.edu-chip.hi{background:var(--amber);color:var(--ink)}
+
+/* CONTACT - cream */
+.contact-sec{background:var(--cream);padding:8rem 5rem;text-align:center}
+.contact-big{font-family:'Bebas Neue',sans-serif;font-size:clamp(5rem,9vw,10rem);line-height:.88;letter-spacing:2px;margin-top:1.5rem}
+.contact-big em{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;color:var(--amber);display:block}
+.contact-sub{font-size:1.2rem;color:var(--muted);margin-top:2rem;max-width:480px;margin-inline:auto;line-height:1.75}
+.contact-cta{display:inline-flex;align-items:center;gap:.8rem;margin-top:2.5rem;background:var(--ink);color:var(--cream);padding:1rem 2.5rem;border-radius:50px;font-size:.78rem;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:all .25s}
+.contact-cta:hover{background:var(--amber);color:var(--ink);transform:translateY(-3px)}
+.contact-links{margin-top:1.5rem;display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+.cl{display:inline-flex;align-items:center;gap:.8rem;font-size:.9rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:.55rem 1.3rem;border:1px solid var(--border);border-radius:50px;transition:all .2s}
+.cl:hover{color:var(--ink);border-color:var(--ink)}
+
+/* FOOTER */
+footer{background:var(--ink);padding:2rem 5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.f-copy{font-size:.80rem;letter-spacing:1px;color:rgba(255, 255, 255, 0.5)}
+.f-logo{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:3px;color:var(--amber)}
+.f-links{display:flex;gap:2rem}
+.f-links a{font-size:.80rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255, 255, 255, 0.451);text-decoration:none;transition:color .2s}
+.f-links a:hover{color:var(--amber)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .75s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1)}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}
+.reveal.vis{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  nav{padding:1rem 2rem}
+  .hero{grid-template-columns:1fr}
+  .hero-left{padding:6rem 2rem 3rem}
+  .hero-right{height:56vw;min-height:300px}
+  .sec{padding:5rem 2rem}
+  .about-grid{grid-template-columns:1fr;gap:3rem}
+  .sk-grid{grid-template-columns:repeat(2,1fr)}
+  .proj-grid{grid-template-columns:1fr}
+  .pj.wide{grid-column:span 1}
+  .edu-item{grid-template-columns:120px 1fr}
+  .contact-sec{padding:5rem 2rem}
+  footer{padding:2rem;flex-direction:column;align-items:flex-start}
+}
+@media(max-width:640px){
+  .nav-links{display:none}
+  .sk-grid{grid-template-columns:1fr}
+  .contact-big{font-size:3.5rem}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="ring"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">AN<span>K</span>ITA</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certs">Awards</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-btn" href="ankita_cv2026.pdf" download>Hire Me ↗</a>
+</nav>  
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="eyebrow">Java & Web Developer · B.Tech CSE · GMIT 2027</div>
+    <h1 class="hero-h1">
+      ANKITA
+      <span class="italic">Das.</span>
+    </h1>
+    <p class="hero-sub">Computer Science student building efficient, scalable software. Strong foundations in Java, OOP & Data Structures — currently deepening backend expertise with Spring Boot & REST APIs.</p>
+    <div class="hero-actions">
+      <a class="btn-p" href="#projects">View Projects ↓</a>
+      <a class="btn-g" href="https://github.com/Ankitadas27" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" style="margin-right: 4px;"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+        GitHub
+      </a>
+    </div>
+    <div class="hero-soc">
+      <a class="soc" href="https://github.com/Ankitadas27" target="_blank" title="GitHub">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+      </a>
+      <a class="soc" href="https://linkedin.com/in/ankita-das-27a08l24ank" target="_blank" title="LinkedIn">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H3.337v7.225h1.606zm-1.12-8.182c.566 0 1.022-.456 1.022-1.022 0-.566-.456-1.022-1.022-1.022-.566 0-1.022.456-1.022 1.022 0 .566.456 1.022 1.022 1.022zm10.518 8.182V9.244c0-2.147-1.146-3.146-2.673-3.146-1.233 0-1.787.68-2.094 1.157v-.986H8.337c.021.453 0 7.225 0 7.225h1.606V10.19c0-.376.027-.753.138-1.022.304-.753.992-1.533 2.148-1.533 1.514 0 2.119 1.153 2.119 2.843v2.916h1.606z"></path></svg>
+      </a>
+      <a class="soc" href="mailto:dasankita272004@gmail.com">✉</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img class="hero-photo" src="ank-pic copy.jpg" alt="Ankita Das at podium"/>
+    <div class="hero-overlay"></div>
+    <div class="hero-chip">Open to Internships and Full-Time Opportunities</div>
+    <div class="hero-stat-box">
+      <div class="hsn">7.49</div>
+      <div class="hsl">Current CGPA</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="band">
+  <div class="band-track">
+    <span class="band-item"><b>Java</b></span><span class="band-item"><b>Spring Boot</b></span>
+    <span class="band-item"><b>MySQL</b></span><span class="band-item"><b>REST APIs</b></span>
+    <span class="band-item"><b>PHP</b></span><span class="band-item"><b>Java</b></span>
+    <span class="band-item"><b>Bootstrap</b></span><span class="band-item"><b>Git</b></span>
+    <span class="band-item"><b>OOP</b></span><span class="band-item"><b>DSA</b></span>
+    <span class="band-item"><b>JDBC</b></span><span class="band-item"><b>MVC</b></span>
+    <!-- duplicate for seamless loop -->
+    <span class="band-item"><b>Java</b></span><span class="band-item"><b>Spring Boot</b></span>
+    <span class="band-item"><b>MySQL</b></span><span class="band-item"><b>REST APIs</b></span>
+    <span class="band-item"><b>PHP</b></span><span class="band-item"><b>Java</b></span>
+    <span class="band-item"><b>Bootstrap</b></span><span class="band-item"><b>Git</b></span>
+    <span class="band-item"><b>OOP</b></span><span class="band-item"><b>DSA</b></span>
+    <span class="band-item"><b>JDBC</b></span><span class="band-item"><b>MVC</b></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about-sec sec" id="about">
+  <div class="s-tag">Who I Am</div>
+  <h2 class="s-title">ABOUT<br>ME</h2>
+  <div class="about-grid">
+    <div class="about-body reveal">
+      <p>I'm <span class="ahl">Ankita Das</span>, a Computer Science & Engineering student at Gargi Memorial Institute of Technology, Kolkata, graduating in 2027.</p>
+      <p>My passion lies in building clean, efficient backend systems. I'm experienced in full-stack development — from designing MySQL schemas to implementing MVC architecture in Java — and I bring structured thinking to every project.</p>
+      <p>I earned an <span class="ahl">Elite grade (80%)</span> in NPTEL's Java programming course from IIT Kharagpur, and placed as <span class="ahl">2nd Runner-Up at Smart India Hackathon 2025</span> — milestones I'm proud of.</p>
+      <p>Strong communicator, team player, and adaptable learner — actively seeking internship opportunities to grow as a backend developer.</p>
+    </div>
+    <div class="about-nums reveal d2">
+      <div class="an"><div class="an-n">5+</div><div class="an-l">Projects Built</div></div>
+      <div class="an"><div class="an-n">4</div><div class="an-l">Certifications</div></div>
+      <div class="an"><div class="an-n">80%</div><div class="an-l">NPTEL Java Score</div></div>
+      <div class="an"><div class="an-n">2<span style="font-size:2rem">nd</span></div><div class="an-l">SIH 2025 Runner-Up</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-sec sec" id="skills">
+  <div class="s-tag">Technical Arsenal</div>
+  <h2 class="s-title">SKILLS &<br>TOOLS</h2>
+  <div class="sk-grid">
+    <div class="sk-card reveal">
+      <div class="sk-icon">☕</div>
+      <div class="sk-cat">Languages</div>
+      <div class="sk-name">Core Programming</div>
+      <div class="sk-pills"><span class="sk-pill">Java</span><span class="sk-pill">Python (Basics)</span></div>
+    </div>
+    <div class="sk-card reveal d1">
+      <div class="sk-icon">🌐</div>
+      <div class="sk-cat">Frontend & Web</div>
+      <div class="sk-name">UI Development</div>
+      <div class="sk-pills"><span class="sk-pill">HTML</span><span class="sk-pill">CSS</span><span class="sk-pill">JavaScript</span><span class="sk-pill">Bootstrap</span><span class="sk-pill">PHP</span></div>
+    </div>
+    <div class="sk-card reveal d2">
+      <div class="sk-icon">⚙️</div>
+      <div class="sk-cat">Backend</div>
+      <div class="sk-name">Server & Database</div>
+      <div class="sk-pills"><span class="sk-pill">Spring Boot</span><span class="sk-pill">JDBC</span><span class="sk-pill">MySQL</span><span class="sk-pill">REST APIs</span></div>
+    </div>
+    <div class="sk-card reveal">
+      <div class="sk-icon">🛠️</div>
+      <div class="sk-cat">Dev Tools</div>
+      <div class="sk-name">Platforms & IDEs</div>
+      <div class="sk-pills"><span class="sk-pill">Git</span><span class="sk-pill">GitHub</span><span class="sk-pill">IntelliJ IDEA</span></div>
+    </div>
+    <div class="sk-card reveal d1">
+      <div class="sk-icon">🧠</div>
+      <div class="sk-cat">CS Concepts</div>
+      <div class="sk-name">Fundamentals</div>
+      <div class="sk-pills"><span class="sk-pill">OOP</span><span class="sk-pill">DSA</span><span class="sk-pill">Algorithms</span><span class="sk-pill">MVC</span></div>
+    </div>
+    <div class="sk-card learning reveal d2">
+      <div class="sk-icon">📚</div>
+      <div class="sk-cat">Currently Learning</div>
+      <div class="sk-name">In Progress</div>
+      <div class="sk-pills"><span class="sk-pill">Spring Boot (Adv.)</span><span class="sk-pill">DB Management</span><span class="sk-pill">REST APIs</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="proj-sec sec" id="projects">
+  <div class="s-tag">Selected Work</div>
+  <h2 class="s-title">FEATURED<br>PROJECTS</h2>
+  <div class="proj-grid">
+    <div class="pj wide reveal">
+      <div class="pj-n">01</div>
+      <div class="pj-title">Student Management System</div>
+      <div class="pj-desc">Full-stack CRUD application with MySQL integration via JDBC. Implemented MVC architecture for modular, maintainable code. Includes server-side validation and secure SQL queries for efficient data insertion, update, and retrieval.</div>
+      <div class="pj-foot">
+        <div class="pj-tags"><span class="pj-tag">Java</span><span class="pj-tag">JDBC</span><span class="pj-tag">MySQL</span><span class="pj-tag">MVC</span></div>
+        <a class="pj-link" href="https://github.com/Ankitadas27" target="_blank">↗</a>
+      </div>
+    </div>
+    <div class="pj reveal">
+      <div class="pj-n">02</div>
+      <div class="pj-title">Blood Donation Web Platform</div>
+      <div class="pj-desc">Dynamic web app with backend database integration, custom schema design, and robust PHP form handling for a meaningful cause.</div>
+      <div class="pj-foot">
+        <div class="pj-tags"><span class="pj-tag">PHP</span><span class="pj-tag">MySQL</span></div>
+        <a class="pj-link" href="https://github.com/Ankitadas27" target="_blank">↗</a>
+      </div>
+    </div>
+    <div class="pj reveal d1">
+      <div class="pj-n">03</div>
+      <div class="pj-title">TicTacToe Game</div>
+      <div class="pj-desc">Java-based game with clean logic, win detection algorithms, and smooth user interaction flow.</div>
+      <div class="pj-foot">
+        <div class="pj-tags"><span class="pj-tag">Java</span></div>
+        <a class="pj-link" href="https://github.com/Ankitadas27" target="_blank">↗</a>
+      </div>
+    </div>
+    <div class="pj reveal">
+      <div class="pj-n">04</div>
+      <div class="pj-title">TOUREST — Tour & Travel</div>
+      <div class="pj-desc">Responsive multi-page travel website. Mobile-first design with smooth navigation and engaging UI built with Bootstrap and JavaScript.</div>
+      <div class="pj-foot">
+        <div class="pj-tags"><span class="pj-tag">HTML</span><span class="pj-tag">CSS</span><span class="pj-tag">Bootstrap</span><span class="pj-tag">JS</span></div>
+        <a class="pj-link" href="https://github.com/Ankitadas27" target="_blank">↗</a>
+      </div>
+    </div>
+    <div class="pj reveal d1">
+      <div class="pj-n">05</div>
+      <div class="pj-title">Indo-Grillz Restaurant Site</div>
+      <div class="pj-desc">Elegant, responsive restaurant website with thoughtful layout and visual storytelling, focused on user experience and menu presentation.</div>
+      <div class="pj-foot">
+        <div class="pj-tags"><span class="pj-tag">HTML</span><span class="pj-tag">CSS</span><span class="pj-tag">Bootstrap</span></div>
+        <a class="pj-link" href="https://github.com/Ankitadas27" target="_blank">↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="certs-sec sec" id="certs">
+  <div class="s-tag">Recognition & Credentials</div>
+  <h2 class="s-title">CERTS &<br>AWARDS</h2>
+  <div class="certs-list reveal">
+    <div class="cert-row">
+      <div class="cert-l">
+        <div class="cert-dot"></div>
+        <div>
+          <div class="cert-name">Smart India Hackathon 2025</div>
+          <div class="cert-by">Internal Round · Gargi Memorial Institute of Technology</div>
+        </div>
+      </div>
+      <div class="cert-badge gold">🏆 2nd Runner-Up</div>
+    </div>
+    <div class="cert-row">
+      <div class="cert-l">
+        <div class="cert-dot"></div>
+        <div>
+          <div class="cert-name">Programming in Java — NPTEL</div>
+          <div class="cert-by">IIT Kharagpur · Jul – Oct 2025</div>
+        </div>
+      </div>
+      <div class="cert-badge">Elite · 80%</div>
+    </div>
+    <div class="cert-row">
+      <div class="cert-l">
+        <div class="cert-dot"></div>
+        <div>
+          <div class="cert-name">PHP Backend Development Training</div>
+          <div class="cert-by">Euphoria Genx — Core PHP, MySQL Integration, Form Handling</div>
+        </div>
+      </div>
+      <div class="cert-badge">Certified</div>
+    </div>
+    <div class="cert-row">
+      <div class="cert-l">
+        <div class="cert-dot"></div>
+        <div>
+          <div class="cert-name">Web Design Training</div>
+          <div class="cert-by">Ardent Computech Pvt. Ltd. — HTML, CSS, JS, jQuery, Bootstrap</div>
+        </div>
+      </div>
+      <div class="cert-badge">Certified</div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="edu-sec sec" id="education">
+  <div class="s-tag">Academic Background</div>
+  <h2 class="s-title">EDUCATION</h2>
+  <div class="edu-list reveal">
+    <div class="edu-item">
+      <div>
+        <div class="edu-yr">2027</div>
+        <div class="edu-period">2023 – 2027</div>
+      </div>
+      <div>
+        <div class="edu-deg">B.Tech — Computer Science & Engineering</div>
+        <div class="edu-school">Gargi Memorial Institute of Technology, Kolkata</div>
+        <div class="edu-chips">
+          <span class="edu-chip hi">CGPA: 7.49</span>
+          <span class="edu-chip">Till 5th Semester</span>
+          <span class="edu-chip">CSE Stream</span>
+        </div>
+      </div>
+    </div>
+    <div class="edu-item">
+      <div>
+        <div class="edu-yr">2023</div>
+        <div class="edu-period">Class XII</div>
+      </div>
+      <div>
+        <div class="edu-deg">Higher Secondary — Science</div>
+        <div class="edu-school">Sri Ramkrishna Sarada Peeth Girls High School, Jhargram</div>
+        <div class="edu-chips"><span class="edu-chip">Year of Passing: 2023</span></div>
+      </div>
+    </div>
+    <div class="edu-item">
+      <div>
+        <div class="edu-yr">2021</div>
+        <div class="edu-period">Class X</div>
+      </div>
+      <div>
+        <div class="edu-deg">Secondary — Madhyamik</div>
+        <div class="edu-school">Sri Ramkrishna Sarada Peeth Girls High School, Jhargram</div>
+        <div class="edu-chips"><span class="edu-chip">Year of Passing: 2021</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-sec" id="contact">
+  <div class="s-tag" style="justify-content:center">Let's Connect</div>
+  <h2 class="contact-big">
+    LET'S
+    <em>Build</em>
+    TOGETHER
+  </h2>
+  <p class="contact-sub">Open to internships, collaborations, and exciting backend projects. I'd love to hear from you.</p>
+  <a class="contact-cta" href="mailto:dasankita272004@gmail.com">dasankita272004@gmail.com ↗</a>
+  <div class="contact-links">
+    <a class="cl" href="https://github.com/Ankitadas27" target="_blank">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" style="margin-right: 4px;"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+      GitHub ↗
+    </a>
+    <a class="cl" href="https://linkedin.com/in/ankita-das-27a08l24ank" target="_blank">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" style="margin-right: 4px;"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H3.337v7.225h1.606zm-1.12-8.182c.566 0 1.022-.456 1.022-1.022 0-.566-.456-1.022-1.022-1.022-.566 0-1.022.456-1.022 1.022 0 .566.456 1.022 1.022 1.022zm10.518 8.182V9.244c0-2.147-1.146-3.146-2.673-3.146-1.233 0-1.787.68-2.094 1.157v-.986H8.337c.021.453 0 7.225 0 7.225h1.606V10.19c0-.376.027-.753.138-1.022.304-.753.992-1.533 2.148-1.533 1.514 0 2.119 1.153 2.119 2.843v2.916h1.606z"></path></svg>
+      LinkedIn ↗
+    </a>
+    <a class="cl" href="ankita_cv2026.pdf" download>✉RESUME ↗</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-copy">© 2026 Ankita Das. All rights reserved.</div>
+  <div class="f-logo">ANKITA</div>
+  <div class="f-links">
+    <a href="https://github.com/Ankitadas27" target="_blank">
+      <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" style="margin-right: 2px; vertical-align: middle;"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+      GitHub
+    </a>
+    <a href="https://linkedin.com/in/ankita-das-27a08l24ank" target="_blank">
+      <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" style="margin-right: 2px; vertical-align: middle;"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H3.337v7.225h1.606zm-1.12-8.182c.566 0 1.022-.456 1.022-1.022 0-.566-.456-1.022-1.022-1.022-.566 0-1.022.456-1.022 1.022 0 .566.456 1.022 1.022 1.022zm10.518 8.182V9.244c0-2.147-1.146-3.146-2.673-3.146-1.233 0-1.787.68-2.094 1.157v-.986H8.337c.021.453 0 7.225 0 7.225h1.606V10.19c0-.376.027-.753.138-1.022.304-.753.992-1.533 2.148-1.533 1.514 0 2.119 1.153 2.119 2.843v2.916h1.606z"></path></svg>
+      LinkedIn
+    </a>
+    <a href="mailto:dasankita272004@gmail.com">@gmail</a>
+  </div>
+</footer>
+
+<script>
+// Custom cursor
+const cur = document.getElementById('cur');
+const ring = document.getElementById('ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+setInterval(()=>{rx+=(mx-rx)*.15;ry+=(my-ry)*.15;ring.style.left=rx+'px';ring.style.top=ry+'px'},16);
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.transform='translate(-50%,-50%) scale(2.2)';ring.style.transform='translate(-50%,-50%) scale(1.5)'});
+  el.addEventListener('mouseleave',()=>{cur.style.transform='translate(-50%,-50%) scale(1)';ring.style.transform='translate(-50%,-50%) scale(1)'});
+});
+
+// Scroll reveal
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')})
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Active nav
+const secs=document.querySelectorAll('section[id],.edu-sec[id]');
+const links=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let id='';
+  secs.forEach(s=>{if(window.scrollY>=s.offsetTop-140)id=s.id});
+  links.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+id)});
+});
+</script>
+</body>
+</html>
